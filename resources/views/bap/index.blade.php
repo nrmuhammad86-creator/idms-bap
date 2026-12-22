@@ -8,16 +8,28 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen">
     <nav class="bg-slate-900 text-white px-6 py-4 shadow">
-        <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div>
-                <h1 class="text-lg font-bold tracking-wide">IDMS-BAP</h1>
-                <p class="text-xs text-slate-400">Intelligence Document Monitoring System — Berita Acara Pemeriksaan</p>
-            </div>
-            <span class="text-xs bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-4">
+        <div class="min-w-0">
+            <h1 class="text-lg font-bold tracking-wide leading-tight whitespace-nowrap">IDMS-BAP</h1>
+            <p class="text-xs text-slate-400 leading-tight truncate">
+                Intelligence Document Monitoring System — Berita Acara Pemeriksaan
+            </p>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+            <span class="text-xs text-slate-300 whitespace-nowrap">{{ auth()->user()->name }}</span>
+            <span class="text-xs bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 px-3 py-1 rounded-full whitespace-nowrap">
                 Laravel + MySQL Active
             </span>
+            <form method="POST" action="{{ route('logout') }}" class="m-0">
+                @csrf
+                <button type="submit" class="text-xs bg-slate-700 hover:bg-slate-600 text-white border border-slate-500/40 px-3 py-1.5 rounded-lg whitespace-nowrap cursor-pointer">
+                    Keluar
+                </button>
+            </form>
         </div>
-    </nav>
+    </div>
+</nav>
 
     <main class="max-w-7xl mx-auto p-6 space-y-6">
         @if(session('success'))
